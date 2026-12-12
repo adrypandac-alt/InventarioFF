@@ -1,0 +1,14 @@
+erDiagram
+ BIEN {
+  int id PK
+  string nombre
+  string categoria
+  int cantidad
+  string estado
+  string donante
+  string observaciones
+ }
+ BIEN ||--|| CODIGO_DERIVADO : genera
+ CODIGO_DERIVADO {
+  string codigo "FF- + id, padding mínimo 4; no persistido"
+ }

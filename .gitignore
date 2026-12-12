@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Carpetas generadas por Android Studio / Gradle
+.idea/
+.kotlin/
+**/build/
+app/build-recovery-dex/
+
+# Binarios pesados (APK y paquetes ZIP de entregas antiguas)
+*.apk
+*.aab
+ENTREGAS/INFORME_INTEGRAL/InventarioFF_COMPLETO_20261206*.zip
+ENTREGAS/ENTREGA_CANVAS/*.zip

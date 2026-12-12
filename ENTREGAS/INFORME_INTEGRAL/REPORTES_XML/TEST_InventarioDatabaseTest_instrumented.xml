@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-06T23:57:08" hostname="localhost">
+  <testsuite name="com.example.inventarioff.data.InventarioDatabaseTest" tests="2" failures="0" errors="0" skipped="0" time="0.416" timestamp="2026-12-06T23:57:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5556" />
+    </properties>
+    <testcase name="registroSobreviveAlCerrarYReabrirBase" classname="com.example.inventarioff.data.InventarioDatabaseTest" time="0.369" />
+    <testcase name="eliminarYDeshacerRestauraElMismoRegistroYCodigo" classname="com.example.inventarioff.data.InventarioDatabaseTest" time="0.047" />
+  </testsuite>
+</testsuites>

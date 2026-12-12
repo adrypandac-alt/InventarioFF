@@ -1,0 +1,9 @@
+flowchart TD
+ UI[Compose UI / Navigation] --> VM[InventarioViewModel]
+ VM -->|StateFlow y eventos| UI
+ VM --> R[BienRepository]
+ R --> RR[RoomBienRepository]
+ RR --> DAO[BienDao]
+ DAO --> DB[(Room inventarioff.db)]
+ DB -->|Flow| DAO
+ M[Bien y LoginAttemptPolicy] --- VM

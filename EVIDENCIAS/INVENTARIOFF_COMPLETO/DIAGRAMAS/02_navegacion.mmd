@@ -1,0 +1,12 @@
+flowchart LR
+ A[Acceso] -->|credenciales válidas| M[Menú]
+ M --> L[Listado]
+ M --> R[Registro]
+ R -->|guardar| L
+ L --> D[Detalle por id]
+ D --> E[Edición por id]
+ E -->|guardar/cancelar| L
+ L --> C{Confirmar eliminación}
+ C -->|cancelar| L
+ C -->|eliminar| S[Snackbar Deshacer]
+ S -->|acción| L

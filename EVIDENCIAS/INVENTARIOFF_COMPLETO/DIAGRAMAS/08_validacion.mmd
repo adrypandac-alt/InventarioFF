@@ -1,0 +1,12 @@
+flowchart TD
+ A[Enviar formulario] --> N{Nombre 3 a 50, no vacío}
+ N -->|no| X[Error nombre]
+ N -->|sí| C{Categoría permitida}
+ C -->|no| Y[Error categoría]
+ C -->|sí| Q{Entero de 1 a 9999}
+ Q -->|no: vacío, 0, 10000, texto| Z[Error cantidad]
+ Q -->|sí| D{Donante requerido, <=60}
+ D -->|no| W[Error donante]
+ D -->|sí| O{Observaciones <=300}
+ O -->|no| V[Error observaciones]
+ O -->|sí| OK[Formulario válido]

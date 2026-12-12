@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor Persona
+ participant UI as Compose Form
+ participant VM as ViewModel
+ participant Repo as Repository
+ participant DB as Room DAO
+ Persona->>UI: ingresa datos
+ UI->>UI: validarBien
+ alt inválidos
+ UI-->>Persona: errores
+ else válidos
+ UI->>VM: registrar
+ VM->>Repo: registrar(Bien)
+ Repo->>DB: insertar(Entity)
+ DB-->>Repo: id
+ Repo-->>VM: Bien con código FF-####
+ VM-->>UI: resumen/estado
+ DB-->>UI: Flow actualiza lista
+ end

@@ -1,0 +1,11 @@
+flowchart TD
+ L[Listado] --> E[Editar por id]
+ E --> V{Validación}
+ V -->|error| E
+ V -->|válido| U[actualizar repositorio]
+ U --> DB[(Room)] --> L
+ L --> C{Confirmar borrar}
+ C -->|cancelar| L
+ C -->|confirmar| X[Eliminar y snackbar]
+ X -->|Deshacer| R[Restaurar mismo id]
+ X -->|vence| F[Descartar objeto pendiente]

@@ -1,0 +1,10 @@
+flowchart TD
+ A[Abrir formulario] --> B[Ingresar campos]
+ B --> C{validarBien}
+ C -->|inválido| E[Mostrar error por campo]
+ E --> B
+ C -->|válido| F[ViewModel.registrar]
+ F --> G[Repository / Room]
+ G --> H[ID y código FF-####]
+ H --> I[Resumen de éxito o stock bajo]
+ I --> J[Flow actualiza lista]

@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor Persona
+ participant UI as Compose List
+ participant VM as ViewModel
+ participant Repo as Repository
+ participant DB as DAO
+ Persona->>UI: solicita eliminar
+ UI-->>Persona: diálogo de confirmación
+ Persona->>UI: confirma
+ UI->>VM: eliminar(id)
+ VM->>Repo: eliminar(id)
+ Repo->>DB: buscar y borrar
+ DB-->>UI: Flow sin elemento
+ VM-->>UI: Snackbar Deshacer
+ alt pulsa Deshacer a tiempo
+ UI->>VM: deshacerEliminacion
+ VM->>Repo: restaurar(mismo Bien/id)
+ Repo->>DB: insertar con id
+ DB-->>UI: Flow restaurado
+ else expira
+ UI->>VM: finalizarVentanaDeshacer
+ end
