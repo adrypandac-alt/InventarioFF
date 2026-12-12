@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Modelo relacional InventarioFF</title>
+<style>
+  :root {
+    --ink: #1c1f2b;
+    --muted: #6b7083;
+    --line: #e6e8f0;
+    --bg: #f6f7fb;
+    --cat: #0f9d8a;
+    --cat-soft: #e3f6f3;
+    --bien: #5146d8;
+    --bien-soft: #ecebfd;
+    --don: #e2702b;
+    --don-soft: #fdeee4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px; height: 770px;
+    font-family: "Inter", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 1px 1px, #dfe2ec 1px, transparent 0) 0 0 / 24px 24px,
+      var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+  header { position: absolute; left: 64px; top: 48px; }
+  header .kicker {
+    font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--bien);
+  }
+  header h1 { font-size: 38px; font-weight: 700; letter-spacing: -.02em; margin-top: 6px; }
+  header p { font-size: 17px; color: var(--muted); margin-top: 8px; }
+
+  .table {
+    position: absolute; width: 410px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(20,24,40,.06), 0 12px 32px -8px rgba(20,24,40,.14);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .table .head {
+    padding: 18px 22px 16px; color: #fff;
+    display: flex; align-items: baseline; justify-content: space-between;
+  }
+  .table .head h2 { font-size: 22px; font-weight: 700; font-family: "DejaVu Sans Mono", monospace; letter-spacing: -.01em; }
+  .table .head span { font-size: 13px; font-weight: 500; opacity: .85; }
+  .row {
+    display: grid; grid-template-columns: 54px 1fr auto;
+    align-items: center; height: 46px; padding: 0 22px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+  }
+  .row .name { font-family: "DejaVu Sans Mono", monospace; font-size: 15.5px; }
+  .row .type { font-size: 13px; color: var(--muted); font-family: "DejaVu Sans Mono", monospace; }
+  .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .06em;
+    padding: 3px 7px; border-radius: 6px; width: fit-content;
+  }
+  .pk { background: #fff4cc; color: #8a6400; }
+  .fk { background: #e9edf7; color: #3b4a72; }
+  .uq { background: #eef8ee; color: #2e7d32; }
+  .row.key .name { font-weight: 700; }
+
+  #categorias { left: 64px; top: 260px; }
+  #categorias .head { background: var(--cat); }
+  #categorias .row.highlight { background: var(--cat-soft); }
+
+  #bienes { left: 595px; top: 200px; }
+  #bienes .head { background: var(--bien); }
+  #bienes .row.fk-cat { background: var(--cat-soft); }
+  #bienes .row.fk-don { background: var(--don-soft); }
+
+  #donantes { left: 1126px; top: 260px; }
+  #donantes .head { background: var(--don); }
+  #donantes .row.highlight { background: var(--don-soft); }
+
+  svg#links { position: absolute; left: 0; top: 0; width: 1600px; height: 770px; pointer-events: none; overflow: visible; }
+  .card-label {
+    position: absolute; font-size: 14px; font-weight: 600;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; box-shadow: 0 4px 12px -6px rgba(20,24,40,.2);
+  }
+
+  .legend {
+    position: absolute; left: 64px; right: 64px; bottom: 44px;
+    display: flex; gap: 26px; align-items: center; white-space: nowrap;
+    font-size: 14px; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 20px;
+  }
+  .legend b { color: var(--ink); font-weight: 600; }
+  .legend .item { display: flex; align-items: center; gap: 10px; }
+  .legend .sig { margin-left: auto; font-size: 14px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="kicker">InventarioFF · Base de datos Room v2</div>
+    <h1>Modelo relacional del inventario</h1>
+    <p>Fundación Familia de Familias — bienes donados, sus categorías y sus donantes</p>
+  </header>
+
+  <div class="table" id="categorias">
+    <div class="head"><h2>categorias</h2><span>Entidad Categoria</span></div>
+    <div class="row key highlight" data-col="id"><span class="badge pk">PK</span><span class="name">id</span><span class="type">INTEGER</span></div>
+    <div class="row"><span class="badge uq">UQ</span><span class="name">nombre</span><span class="type">TEXT NOT NULL</span></div>
+    <div class="row"><span></span><span class="name">descripcion</span><span class="type">TEXT</span></div>
+  </div>
+
+  <div class="table" id="bienes">
+    <div class="head"><h2>bienes</h2><span>Entidad Bien</span></div>
+    <div class="row key"><span class="badge pk">PK</span><span class="name">id</span><span class="type">INTEGER</span></div>
+    <div class="row"><span></span><span class="name">nombre</span><span class="type">TEXT NOT NULL</span></div>
+    <div class="row"><span></span><span class="name">cantidad</span><span class="type">INTEGER 1–9999</span></div>
+    <div class="row"><span></span><span class="name">estado</span><span class="type">TEXT NOT NULL</span></div>
+    <div class="row"><span></span><span class="name">observaciones</span><span class="type">TEXT</span></div>
+    <div class="row key fk-cat" data-col="categoriaId"><span class="badge fk">FK</span><span class="name">categoriaId</span><span class="type">INTEGER NOT NULL</span></div>
+    <div class="row key fk-don" data-col="donanteId"><span class="badge fk">FK</span><span class="name">donanteId</span><span class="type">INTEGER NOT NULL</span></div>
+  </div>
+
+  <div class="table" id="donantes">
+    <div class="head"><h2>donantes</h2><span>Entidad Donante</span></div>
+    <div class="row key highlight" data-col="id"><span class="badge pk">PK</span><span class="name">id</span><span class="type">INTEGER</span></div>
+    <div class="row"><span></span><span class="name">nombre</span><span class="type">TEXT NOT NULL</span></div>
+    <div class="row"><span></span><span class="name">tipo</span><span class="type">TEXT NOT NULL</span></div>
+    <div class="row"><span></span><span class="name">telefono</span><span class="type">TEXT</span></div>
+    <div class="row"><span></span><span class="name">correo</span><span class="type">TEXT</span></div>
+  </div>
+
+  <svg id="links" width="1600" height="770" viewBox="0 0 1600 770"></svg>
+
+  <div class="legend">
+    <div class="item"><span class="badge pk">PK</span> clave primaria autoincremental</div>
+    <div class="item"><span class="badge fk">FK</span> clave foránea con índice</div>
+    <div class="item"><span class="badge uq">UQ</span> valor único</div>
+    <div class="item"><b>1 : N</b>&nbsp;una categoría o un donante tiene muchos bienes</div>
+    <div class="item"><b>ON DELETE RESTRICT</b></div>
+    <div class="sig">Adrián Carvajal · 12/12/2026</div>
+  </div>
+
+<script>
+  const svg = document.getElementById('links');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function rowBox(tableId, col) {
+    const r = document.querySelector(`#${tableId} .row[data-col="${col}"]`).getBoundingClientRect();
+    return { left: r.left, right: r.right, y: r.top + r.height / 2 };
+  }
+
+  function el(name, attrs) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    svg.appendChild(e);
+    return e;
+  }
+
+  // Dibuja una relación 1:N con notación pata de gallo
+  function link(from, to, color, label) {
+    const dir = to.x > from.x ? 1 : -1;
+    const midX = (from.x + to.x) / 2;
+    el('path', {
+      d: `M ${from.x} ${from.y} C ${midX} ${from.y}, ${midX} ${to.y}, ${to.x} ${to.y}`,
+      fill: 'none', stroke: color, 'stroke-width': 2.5
+    });
+    // lado "uno": doble barra
+    for (const off of [10, 16]) {
+      el('line', { x1: from.x + dir * off, y1: from.y - 9, x2: from.x + dir * off, y2: from.y + 9, stroke: color, 'stroke-width': 2.5 });
+    }
+    // lado "muchos": pata de gallo + barra
+    const bx = to.x - dir * 16;
+    for (const dy of [-10, 0, 10]) {
+      el('line', { x1: bx, y1: to.y, x2: to.x, y2: to.y + dy, stroke: color, 'stroke-width': 2.5 });
+    }
+    el('line', { x1: bx - dir * 6, y1: to.y - 9, x2: bx - dir * 6, y2: to.y + 9, stroke: color, 'stroke-width': 2.5 });
+
+    const tag = document.createElement('div');
+    tag.className = 'card-label';
+    tag.style.color = color;
+    tag.textContent = label;
+    document.body.appendChild(tag);
+    const w = tag.offsetWidth;
+    tag.style.left = (midX - w / 2) + 'px';
+    tag.style.top = ((from.y + to.y) / 2 - 16) + 'px';
+  }
+
+  const cat = rowBox('categorias', 'id');
+  const bc = rowBox('bienes', 'categoriaId');
+  link({ x: cat.right, y: cat.y }, { x: bc.left, y: bc.y }, '#0f9d8a', '1 : N');
+
+  const don = rowBox('donantes', 'id');
+  const bd = rowBox('bienes', 'donanteId');
+  link({ x: don.left, y: don.y }, { x: bd.right, y: bd.y }, '#e2702b', '1 : N');
+</script>
+</body>
+</html>
