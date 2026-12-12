@@ -1,11 +1,11 @@
-package com.example.inventarioff.domain.model
+package com.example.inventarioff.poo
 
-// Autor: Adrian Carvajal
-// Fecha de revisión: 06/12/2026
+// Autor: Adrián Carvajal
+// Fecha de revisión: 12/12/2026
 // Aplicación: InventarioFF
 // Descripción: Regla de acceso: tres intentos fallidos bloquean el login 30 segundos.
 
-/** Regla local de acceso de demostración; no reemplaza autenticación de servidor. */
+// IMPORTANTE: regla de acceso. Tres intentos fallidos bloquean el ingreso por 30 segundos.
 class LoginAttemptPolicy(
     private val correoValido: String,
     private val contrasenaValida: String,
