@@ -10,7 +10,7 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
-import com.example.inventarioff.ui.PantallaInventario
+import com.example.inventarioff.pantallas.PantallaInventario
 
 class MainActivity : ComponentActivity() {
     // Crea la Activity e inicia la interfaz de Jetpack Compose.
