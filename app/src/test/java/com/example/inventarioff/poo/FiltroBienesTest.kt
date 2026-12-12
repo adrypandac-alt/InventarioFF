@@ -1,18 +1,17 @@
-package com.example.inventarioff.data
+package com.example.inventarioff.poo
 
-// Autor: Adrian Carvajal
-// Fecha de revisión: 06/12/2026
+// Autor: Adrián Carvajal
+// Fecha de revisión: 12/12/2026
 // Aplicación: InventarioFF
 // Descripción: Pruebas unitarias de la búsqueda y el filtro por categoría.
 
-import com.example.inventarioff.domain.model.Bien
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class FiltroBienesTest {
     private val bienes = listOf(
-        Bien(1, "FF-0001", "Mantas", "Ropa", 2, "Bueno", "Fundación", ""),
-        Bien(2, "FF-0002", "Arroz", "Alimentos", 5, "Nuevo", "Comunidad", "")
+        Bien(id = 1, codigo = "FF-0001", nombre = "Mantas", categoriaId = 1, categoria = "Ropa", cantidad = 2, donanteId = 1, donante = "Fundación"),
+        Bien(id = 2, codigo = "FF-0002", nombre = "Arroz", categoriaId = 2, categoria = "Alimentos", cantidad = 5, donanteId = 2, donante = "Comunidad")
     )
 
     @Test fun buscaNombreSinDistinguirMayusculas() {

@@ -1,11 +1,10 @@
-package com.example.inventarioff.data
+package com.example.inventarioff.poo
 
-// Autor: Adrian Carvajal
+// Autor: Adrián Carvajal
 // Fecha de revisión: 06/12/2026
 // Aplicación: InventarioFF
 // Descripción: Pruebas unitarias del formato del código FF-0000.
 
-import com.example.inventarioff.data.local.formatoCodigoBien
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test

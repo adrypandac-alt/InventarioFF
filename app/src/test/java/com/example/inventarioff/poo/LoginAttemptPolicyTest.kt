@@ -1,6 +1,6 @@
-package com.example.inventarioff.domain.model
+package com.example.inventarioff.poo
 
-// Autor: Adrian Carvajal
+// Autor: Adrián Carvajal
 // Fecha de revisión: 06/12/2026
 // Aplicación: InventarioFF
 // Descripción: Pruebas unitarias del bloqueo por intentos fallidos.
